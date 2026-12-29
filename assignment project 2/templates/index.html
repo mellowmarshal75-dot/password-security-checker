@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PasswordGuard AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>PasswordGuard AI</h1>
+    <p>Intelligent Password Security Analyzer</p>
+
+    <form method="POST">
+        <input type="password" name="password"
+               placeholder="Enter a test password" required>
+        <button type="submit">Analyze Password</button>
+    </form>
+
+    {% if result %}
+        <div class="result">
+            <h2>Security Analysis</h2>
+            <h3>Strength: {{ result.strength }}</h3>
+            <p>Score: {{ result.score }}/6</p>
+
+            <h3>Security Recommendations</h3>
+
+            {% if result.weaknesses %}
+                <ul>
+                    {% for weakness in result.weaknesses %}
+                        <li>{{ weakness }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No basic weaknesses detected!</p>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% if ai_analysis %}
+        <div class="result">
+            <h2>Gemini AI Analysis</h2>
+            <div class="ai-analysis">
+                {{ ai_analysis | e | replace('\n', '<br>') | safe }}
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
